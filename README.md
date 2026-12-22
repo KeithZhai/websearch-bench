@@ -67,9 +67,8 @@ python runners/run_benchmark.py \
   --providers keenable,tinyfish
 ```
 
-TinySearch rate-limits per account (per minute, and daily on the free plan).
-Use `--delay-ms` to stay under the per-minute limit, or 429s are recorded as
-`rate_limit` failures.
+TinySearch applies rate limits per account. Use `--delay-ms` to space requests
+if you hit them; 429s are recorded as `rate_limit` failures.
 
 Kagi uses the installed subscriber-session `kagi` CLI path. It is not read
 from a value committed to this repository.
