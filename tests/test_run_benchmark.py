@@ -293,6 +293,18 @@ class ProviderContractTests(unittest.TestCase):
         self.assertEqual(headers, {"X-API-Key": "test-tinyfish-key", "X-TF-Client-Name": "websearch-bench"})
         self.assertEqual(payload, {"query": "find the official Python docs"})
 
+    def test_tinyfish_strips_key_whitespace(self) -> None:
+        previous = os.environ.get("TINYFISH_API_KEY")
+        os.environ["TINYFISH_API_KEY"] = "test-tinyfish-key\n"
+        try:
+            _, headers, _ = provider_request("tinyfish", "q")
+        finally:
+            if previous is None:
+                os.environ.pop("TINYFISH_API_KEY", None)
+            else:
+                os.environ["TINYFISH_API_KEY"] = previous
+        self.assertEqual(headers["X-API-Key"], "test-tinyfish-key")
+
     def test_tinyfish_requires_key(self) -> None:
         previous = os.environ.get("TINYFISH_API_KEY")
         os.environ.pop("TINYFISH_API_KEY", None)

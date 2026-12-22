@@ -274,7 +274,8 @@ def provider_request(
 
     if provider == "tinyfish":
         # Docs: https://docs.tinyfish.ai/tinysearch/api/search
-        key = get_env("TINYFISH_API_KEY")
+        # A trailing newline would put the key in http.client's error text.
+        key = get_env("TINYFISH_API_KEY").strip()
         if not key:
             raise RuntimeError("missing TINYFISH_API_KEY")
         return (
