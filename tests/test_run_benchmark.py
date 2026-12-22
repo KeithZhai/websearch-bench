@@ -323,11 +323,10 @@ class ProviderContractTests(unittest.TestCase):
                 "results": [{"position": 1, "url": "https://tinyfish.example.org"}],
                 "total_results": 1,
                 "page": 0,
-                "request_id": "req-1",
             },
         )
         self.assertEqual(len(results), 1)
-        self.assertEqual(request_id, "req-1")
+        self.assertEqual(request_id, "")
         self.assertEqual(cost, "")
         self.assertEqual(
             result_fields(
@@ -347,6 +346,7 @@ class ProviderContractTests(unittest.TestCase):
             result_fields("tinyfish", {"url": "https://tinyfish.example.org/a", "title": None, "snippet": None, "date": None}),
             ("https://tinyfish.example.org/a", "https://tinyfish.example.org/a", "", "\t"),
         )
+
 
 if __name__ == "__main__":
     unittest.main()

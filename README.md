@@ -67,6 +67,9 @@ python runners/run_benchmark.py \
   --providers keenable,tinyfish
 ```
 
+TinySearch keys have a per-minute rate limit that depends on the plan; use
+`--delay-ms` to stay under it, or 429s will be recorded as failed requests.
+
 Kagi uses the installed subscriber-session `kagi` CLI path. It is not read
 from a value committed to this repository.
 
